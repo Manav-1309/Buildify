@@ -136,10 +136,35 @@ function WorkplaceContent() {
   );
 }
 
+function MobileBlock() {
+  return (
+    <div className="flex flex-col items-center justify-center min-h-screen px-8 text-center bg-background">
+      <div className="h-16 w-16 rounded-2xl bg-gray-100 flex items-center justify-center mb-6">
+        <svg xmlns="http://www.w3.org/2000/svg" className="h-8 w-8 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+        </svg>
+      </div>
+      <h1 className="text-xl font-bold text-gray-900 mb-2">Desktop required</h1>
+      <p className="text-sm text-muted-foreground max-w-xs">
+        Buildify's workspace is designed for desktop. Please open this page on a laptop or desktop computer for the best experience.
+      </p>
+    </div>
+  );
+}
+
 export default function WorkplacePage() {
   return (
-    <Suspense>
-      <WorkplaceContent />
-    </Suspense>
+    <>
+      {/* Show on mobile/tablet */}
+      <div className="md:hidden">
+        <MobileBlock />
+      </div>
+      {/* Show on desktop only */}
+      <div className="hidden md:block">
+        <Suspense>
+          <WorkplaceContent />
+        </Suspense>
+      </div>
+    </>
   );
 }
